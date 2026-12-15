@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src @@origin@@; script-src @@origin@@">
+    <link rel="stylesheet" href="@@style@@">
+    <title>Event Recorder</title>
+</head>
+<body>
+    <header>
+        <nav role="tablist" aria-label="Recorder views">
+            <button id="events" role="tab" aria-selected="true" aria-controls="panel">Events</button>
+            <button id="statistics" role="tab" aria-selected="false" aria-controls="panel" tabindex="-1">Statistics</button>
+        </nav>
+        <div id="filters">
+            <select id="component" aria-label="Component"><option value="">All components</option></select>
+            <input type="search" id="search" aria-label="Filter events" placeholder="Filter">
+            <label title="Show raw parameters in hexadecimal"><input type="checkbox" id="hex">Hex</label>
+            <button id="scvd" title="Select SCVD files" aria-label="Select SCVD files">SCVD</button>
+        </div>
+        <div id="actions">
+            <button id="reset" title="Clear statistics and pending timers. Keep the target buffer intact." disabled hidden>Reset</button>
+            <label title="Read the ring buffer every 500 ms"><input type="checkbox" id="live">Live</label>
+            <button id="refresh">Refresh</button>
+        </div>
+    </header>
+    <div id="warning" role="status" hidden></div>
+    <div id="loss" role="status" hidden></div>
+    <main id="panel" role="tabpanel" aria-labelledby="events">
+        <div id="message" role="status">Reading EventRecorderInfo…</div>
+        <table class="events" hidden>
+            <thead><tr id="eventColumns">
+                <th title="Event index">#</th><th title="Time since initialization">Time (µs)</th>
+                <th>Component</th><th>Event</th><th>Value</th>
+            </tr><tr id="statColumns" hidden>
+                <th>Slot</th><th>Count</th>
+                <th>Min <span>(µs)</span></th><th>Avg <span>(µs)</span></th><th>Max <span>(µs)</span></th>
+            </tr></thead>
+            <tbody></tbody>
+        </table>
+    </main>
+    <footer hidden>
+        <span id="state"></span>
+        <span id="summary"></span>
+    </footer>
+    <script src="@@scvd@@"></script>
+    <script src="@@timers@@"></script>
+    <script src="@@script@@"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "event-recorder-viewer",
+  "displayName": "Event Recorder Viewer",
+  "description": "Inspect CMSIS Event Recorder data with Cortex-Debug and OpenOCD. Decode events using workspace SCVD files.",
+  "version": "0.5.1",
+  "publisher": "embedded-tools",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Debuggers", "Visualization"],
+  "main": "./extension.js",
+  "capabilities": { "untrustedWorkspaces": { "supported": false } },
+  "contributes": {
+    "commands": [
+      {
+        "command": "embeddedTools.eventRecorder.open",
+        "title": "Event Recorder: Open Viewer",
+        "icon": "$(pulse)"
+      }
+    ],
+    "menus": {
+      "debug/toolBar": [
+        { "command": "embeddedTools.eventRecorder.open", "when": "debugType == cortex-debug", "group": "navigation@90" }
+      ]
+    },
+    "viewsContainers": {
+      "panel": [
+        { "id": "embeddedToolsEventRecorder", "title": "Event Recorder", "icon": "pulse.svg" }
+      ]
+    },
+    "views": {
+      "embeddedToolsEventRecorder": [
+        { "type": "webview", "id": "embeddedTools.eventRecorder.events", "name": "Event Recorder" }
+      ]
+    }
+  }
+}
